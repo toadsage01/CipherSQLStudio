@@ -16,8 +16,12 @@ const connectMongo = async () => {
 
 // PostgreSQL pool
 console.log("...Initializing PostgreSQL pool...");
+
 const pgPool = new Pool({
     connectionString: process.env.PG_URI,
+    ssl: {
+        rejectUnauthorized: false 
+    }
 });
 
 pgPool.on('connect', () => {
